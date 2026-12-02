@@ -10,12 +10,13 @@
     "@xmldom/xmldom": "0.8.15",
     "@electron/universal": "3.0.6",
     "app-builder-lib": {
-      "minimatch": "11.0.1"
+      "minimatch": "11.0.9"
     },
     "brace-expansion": "5.0.12",
     "fast-uri": "3.1.9",
     "joi": "18.3.1",
-    "js-yaml": "4.3.2"
+    "js-yaml": "4.3.2",
+    "tar": "8.0.4"
   },
   "description": "Cross-platform audio integrity and fidelity workstation powered by the Oracle Engine.",
   "author": {
