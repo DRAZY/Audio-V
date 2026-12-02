@@ -99,25 +99,25 @@
     "release:manifest": "node scripts/write-release-manifest.mjs"
   },
   "dependencies": {
-    "docx": "^9.16.0",
+    "docx": "^9.16.1",
     "electron-updater": "^6.8.11",
     "jszip": "^3.10.2",
     "music-metadata": "^12.7.0",
-    "pdfkit": "^0.20.2",
+    "pdfkit": "^0.21.0",
     "vue": "^3.5.46"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/pdfkit": "^0.17.5",
     "@vitejs/plugin-vue": "^6.0.11",
     "axe-core": "^4.14.1",
     "concurrently": "^10.0.7",
     "cross-env": "^10.1.0",
-    "electron": "^45.4.1",
+    "electron": "^45.5.0",
     "electron-builder": "^26.18.0",
     "typescript": "^5.9.3",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14",
     "wait-on": "^9.5.1"
   },
