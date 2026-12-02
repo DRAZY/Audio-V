@@ -16,7 +16,7 @@ As of source version 0.4.51:
 | Real-library scale | Maintainer witnessed a completed full audit of at least 6,000 files on native Windows | Platform and portable context are established; exact package version, timing, memory, and final database size were not captured |
 | Blocking defects | Versioned register contains fixed P1/P2 defects and zero unresolved P0/P1 defects | Known critical/high defects block release automatically |
 | Release assets | Four v0.4.51 application packages, checksums, block maps, and unsigned policy manifest are prepared and verified together | Current release distribution remains a single versioned set |
-| Repository security | Protected `main`, immutable Action references, dependency review, grouped Dependabot maintenance, CodeQL, secret protection, and private vulnerability reporting are enabled | Source changes must traverse the same evidence gates as releases |
+| Repository security | Protected `main`, immutable Action references, dependency review, grouped Dependabot maintenance (see `docs/DEPENDENCY_POLICY.md`), CodeQL, secret protection, and private vulnerability reporting are enabled | Source changes must traverse the same evidence gates as releases |
 | Instrumented acceptance | Every real audit records privacy-safe package, workload, throughput, sampled memory, storage growth, cancellation, source class, and recovery evidence | The next witnessed large-library run should export this record; earlier observations did not capture it |
 | Real-world origin calibration | Corpus 0.5.0 measures 85 independent references and 2,295 cases across five datasets; controlled and MAESTRO texture-candidate evaluation rejected a tempting but non-generalizing detector | No probability-calibrated origin claim is allowed |
 

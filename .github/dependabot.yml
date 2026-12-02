@@ -1,23 +1,52 @@
 version: 2
 
+# Release policy (docs/DEPENDENCY_POLICY.md): the group name in each PR title
+# says whether it needs a release.
+#   electron-security, electron, security-runtime
+#                                -> ships in the app; cut a release soon after merging
+#   everything else              -> merge to main; ships with the next normal release
+# Groups match in order, so electron comes first: it is a devDependency but it
+# ships inside the app.
+
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
       day: monday
       time: "09:00"
       timezone: America/Los_Angeles
     open-pull-requests-limit: 5
     labels:
       - dependencies
-      - security
     groups:
+      # Ships in the app: release after merging.
+      electron-security:
+        applies-to: security-updates
+        patterns:
+          - "electron"
+      electron:
+        applies-to: version-updates
+        patterns:
+          - "electron"
+      security-runtime:
+        applies-to: security-updates
+        dependency-type: production
+        patterns:
+          - "*"
+      # Build and test tools only: merge, no release needed.
       security-development:
         applies-to: security-updates
         dependency-type: development
         patterns:
           - "*"
+      # Routine updates: ride along with the next normal release.
+      routine-runtime:
+        applies-to: version-updates
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
       routine-development:
         applies-to: version-updates
         dependency-type: development
@@ -28,14 +57,13 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
       day: monday
       time: "09:30"
       timezone: America/Los_Angeles
     open-pull-requests-limit: 3
     labels:
       - dependencies
-      - security
     groups:
       actions-maintenance:
         patterns:
