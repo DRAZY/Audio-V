@@ -99,7 +99,7 @@
     "release:manifest": "node scripts/write-release-manifest.mjs"
   },
   "dependencies": {
-    "docx": "^9.16.1",
+    "docx": "^9.16.2",
     "electron-updater": "^6.8.11",
     "jszip": "^3.10.2",
     "music-metadata": "^12.7.0",
