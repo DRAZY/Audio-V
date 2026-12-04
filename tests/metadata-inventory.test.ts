@@ -27,15 +27,18 @@ describe("metadata inventory", () => {
     const metadata = {
       format: {},
       common: {
-        track: { no: 1, of: 2 },
-        disk: { no: 1, of: 1 },
-        movementIndex: { no: null, of: null },
+        trackNumber: 1,
+        trackTotal: 2,
+        discNumber: 1,
+        discTotal: 1,
         title: "Track",
         artists: ["Artist"],
         album: "Album",
+        albumArtist: "Album Artist",
         bpm: 120,
-        replaygain_track_gain: { dB: -7.25 },
-        replaygain_track_peak: { ratio: 0.98 },
+        mbRecordingId: "recording-id",
+        replayGainTrackGain: { dB: -7.25 },
+        replayGainTrackPeak: { ratio: 0.98 },
       },
       native: {
         vorbis: [
@@ -52,7 +55,13 @@ describe("metadata inventory", () => {
       title: "Track",
       artists: ["Artist"],
       album: "Album",
+      albumArtists: ["Album Artist"],
+      trackNumber: 1,
+      trackTotal: 2,
+      discNumber: 1,
+      discTotal: 1,
       bpm: 120,
+      musicBrainzRecordingIds: ["recording-id"],
       replayGain: { trackGainDb: -7.25, trackPeak: 0.98 },
       cueSheet: { embedded: false, trackCount: 2 },
     });
