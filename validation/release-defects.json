@@ -1,7 +1,7 @@
 {
   "schema": "Audio-V release defect register v1",
-  "releaseVersion": "0.4.51",
-  "auditedAt": "2026-11-19T21:55:00.000Z",
+  "releaseVersion": "0.4.52",
+  "auditedAt": "2026-12-27T21:00:00.000Z",
   "repositoryIssueCountAtAudit": 0,
   "defects": [
     {
@@ -94,6 +94,13 @@
       "status": "fixed",
       "summary": "A removed daily BtbN FFmpeg archive prevented clean Windows runners from provisioning the bundled analysis engine.",
       "verification": "Windows provisioning now uses the checksum-pinned n8.1 LGPL static build from retained monthly autobuild-2026-08-31-13-27; the archive and extracted ffmpeg.exe and ffprobe.exe hashes were independently verified, and the protected pull request requires the native Windows gate to provision and verify them from a clean runner."
+    },
+    {
+      "id": "AV-2026-014",
+      "severity": "P1",
+      "status": "fixed",
+      "summary": "Published advisory GHSA-rfgr-cjwv-66j6 affected the semver copy used at runtime by electron-updater, allowing crafted untrusted range input to consume excessive CPU.",
+      "verification": "package.json overrides semver to 7.8.6, the first patched 7.x release; npm audit --omit=dev reports no known production vulnerabilities after a clean install."
     }
   ],
   "limitations": [
