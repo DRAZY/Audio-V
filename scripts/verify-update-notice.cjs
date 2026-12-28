@@ -144,23 +144,23 @@ app.whenReady().then(async () => {
     await setStatus(window, { state: "available", latest: "0.4.50" });
     checks.skippedVersionStaysHidden = (await notice(window)) === null;
 
-    await setStatus(window, { state: "available", latest: "0.4.51" });
+    await setStatus(window, { state: "available", latest: "0.4.52" });
     await waitFor(window, `document.querySelector(".update-notice")`, "the notice for a newer release");
-    checks.newerReleaseShowsAgain = (await notice(window)).title === "Audio-V 0.4.51 is available";
+    checks.newerReleaseShowsAgain = (await notice(window)).title === "Audio-V 0.4.52 is available";
     await click(window, "Remind me later");
     await waitFor(window, `!document.querySelector(".update-notice")`, "the notice to hide after Later");
-    await setStatus(window, { state: "downloading", latest: "0.4.51", progress: 40 });
+    await setStatus(window, { state: "downloading", latest: "0.4.52", progress: 40 });
     checks.laterHidesThisVersion = (await notice(window)) === null;
 
-    await setStatus(window, { state: "ready", latest: "0.4.52", progress: 100 });
+    await setStatus(window, { state: "ready", latest: "0.4.53", progress: 100 });
     await waitFor(window, `document.querySelector(".update-notice")`, "the ready notice");
     const ready = await notice(window);
     checks.readyOffersRestart =
-      ready.title === "Audio-V 0.4.52 is ready to install" &&
+      ready.title === "Audio-V 0.4.53 is ready to install" &&
       ready.buttons[0].label === "Restart and install" &&
       !ready.buttons.some((button) => button.label === "Skip this version");
 
-    await setStatus(window, { state: "downloading", latest: "0.4.53", progress: 37 });
+    await setStatus(window, { state: "downloading", latest: "0.4.54", progress: 37 });
     await waitFor(window, `document.querySelector(".update-notice button")?.textContent.includes("37%")`, "download progress");
     const downloading = await notice(window);
     checks.downloadingShowsProgress =
@@ -168,12 +168,12 @@ app.whenReady().then(async () => {
 
     await setStatus(window, {
       state: "available",
-      latest: "0.4.54",
+      latest: "0.4.55",
       progress: undefined,
       manual: true,
       error: "The release does not contain an update feed for this platform.",
     });
-    await waitFor(window, `document.querySelector(".update-notice")?.textContent.includes("0.4.54")`, "the manual notice");
+    await waitFor(window, `document.querySelector(".update-notice")?.textContent.includes("0.4.55")`, "the manual notice");
     const manual = await notice(window);
     checks.manualOpensReleasePage = manual.buttons[0].label === "Open release page";
     checks.errorShown = manual.text.includes("does not contain an update feed");
